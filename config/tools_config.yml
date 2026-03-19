@@ -1,0 +1,39 @@
+primary_agent:
+  llm: z-ai/glm-4.5-air:free #google/gemini-2.0-flash-exp:free #z-ai/glm-4.5-air:free #z-ai/glm-4.5-air:free #gpt-3.5-turbo
+  llm_temperature: 0.0
+
+
+biac_bj_manual_rag:
+  unstructured_docs: "data/documents/BAIC_BJ30e30-user-manual"
+  vectordb: "data/vectordb/biac_bj_manual_vectordb"
+  collection_name: biac-bj-rag-chroma
+  llm: microsoft/phi-2
+  llm_temperature: 0.0
+  embedding_model: intfloat/e5-base-v2
+  chunk_size: 400
+  chunk_overlap: 60
+  k: 3
+
+
+biacx55_manual_rag:
+  unstructured_docs: "data/documents/BIAC_X55_II-user-manual"
+  vectordb: "data/vectordb/BIAC_X55_II-user-manual_vectordb"
+  collection_name: biacx55-rag-chroma
+  llm: microsoft/phi-2
+  llm_temperature: 0.0
+  embedding_model: intfloat/e5-base-v2
+  chunk_size: 400
+  chunk_overlap: 60
+  k: 3
+
+
+
+langsmith:
+  tracing: "true"
+  project_name: "vehical assistant agent"
+
+tavily_search_api:
+  tavily_search_max_results: 2
+
+graph_configs:
+  thread_id: 1 # This can be adjusted to assign a unique value for each user session, so it's easier to access data later on.
